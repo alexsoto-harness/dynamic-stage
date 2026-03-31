@@ -1,0 +1,36 @@
+pipeline:
+  name: dynamic stage
+  identifier: dynamic_stage
+  projectIdentifier: soto_sandbox
+  orgIdentifier: sandbox
+  tags: {}
+  stages:
+    - stage:
+        name: hello world
+        identifier: hello_world
+        description: ""
+        type: Custom
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: ShellScript
+                  name: echo
+                  identifier: echo
+                  spec:
+                    shell: Bash
+                    executionTarget: {}
+                    source:
+                      type: Inline
+                      spec:
+                        script: echo "<+pipeline.variables.hello> from dynamic stage"
+                    environmentVariables: []
+                    outputVariables: []
+                  timeout: 10m
+        tags: {}
+  variables:
+    - name: hello
+      type: String
+      description: ""
+      required: false
+      value: <+input>
